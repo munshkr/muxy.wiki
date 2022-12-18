@@ -50,6 +50,16 @@ If everything went OK, restart Nginx:
 sudo systemctl restart nginx
 ```
 
+## Configure cron job for notifications
+
+Run `crontab -e` and add an entry like this one:
+
+```
+*/1 * * * * /path/to/muxy/.venv/bin/python /path/to/muxy/manage.py runcrons
+```
+
+Replace `/path/to/muxy` to the path where you have the Muxy repository installed.
+
 ## Configure nginx-rtmp to set validation
 
 The following is an `nginx-rtmp` sample configuration, that configures an RTMP
